@@ -1,0 +1,22 @@
+
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Đang chuyển hướng...</title>
+    <script>
+      fetch("https://ipinfo.io/json?token=c36f830e05c685")
+        .then(response => response.json())
+        .then(data => {
+          const ip = data.ip;
+          window.location.href = "https://script.google.com/macros/s/AKfycbyPvq1lbnQS8XN2AIfkah5RKnzV-NC8rtFHwEXHso6iz3u2fdc_r6osg00uruj6F2abjg/exec?ip=" + ip;
+        })
+        .catch(error => {
+          console.error("Không lấy được IP:", error);
+          window.location.href = "https://script.google.com/macros/s/AKfycbyPvq1lbnQS8XN2AIfkah5RKnzV-NC8rtFHwEXHso6iz3u2fdc_r6osg00uruj6F2abjg/exec?ip=Không_xác_định";
+        });
+    </script>
+  </head>
+  <body>
+    <p>Đang chuyển đến khảo sát...</p>
+  </body>
+</html>
